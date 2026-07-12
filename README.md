@@ -1,6 +1,6 @@
 # GrabFood Order Data Cleaning & Anomaly Analysis
 
-Capstone Project Module 2 — analisis dan pembersihan data transaksi order GrabFood. Fokus pekerjaan ini ada pada tiga hal: menemukan masalah kualitas data (missing value, duplikat, format tidak konsisten, outlier), memperbaikinya sesuai aturan bisnis, lalu menarik insight dari hasilnya.
+Capstone Project Module 2 — analisis dan pembersihan data transaksi order GrabFood dengan fokus pada tiga hal: menemukan masalah kualitas data (missing value, duplikat, format tidak konsisten, outlier), memperbaikinya sesuai aturan bisnis, lalu menarik insight dari hasilnya.
 
 ## Dataset
 
@@ -14,10 +14,10 @@ Capstone Project Module 2 — analisis dan pembersihan data transaksi order Grab
 
 Data order ini dipakai untuk melihat kondisi operasional layanan food delivery: seberapa sering order dibatalkan dan kenapa, apakah promo yang diberikan wajar, dan apakah proses pencatatan waktu (order masuk → driver sampai → order selesai) berjalan sebagaimana mestinya. Sebelum data ini bisa dipakai untuk analisis lanjutan, perlu dipastikan dulu datanya bersih dan konsisten.
 
-## Yang Dikerjakan
+## Proses cleaning data
 
 **1. Cek kualitas data**
-Missing value per kolom, baris duplikat, penulisan status yang tidak seragam (`Cancel`, `CANCELED`, dst), dan format tanggal yang gagal terbaca.
+Missing value per kolom, baris duplikat, penulisan status yang tidak seragam (`Cancel`, `CANCELED`, 'batal', 'failed'), dan format tanggal yang gagal terbaca.
 
 **2. Validasi terhadap aturan bisnis**
 - Order dengan status *completed* seharusnya punya `driver_arrived_time` dan `completed_time`
@@ -26,7 +26,7 @@ Missing value per kolom, baris duplikat, penulisan status yang tidak seragam (`C
 Ditemukan sejumlah baris yang melanggar dua aturan ini — jadi dasar untuk langkah pembersihan berikutnya.
 
 **3. Pembersihan data**
-- `order_status` diseragamkan (lowercase, gabung variasi seperti cancel/canceled/batal/failed jadi satu kategori)
+- `order_status` dengan menjadikan semua order status lowercase (lowercase, gabung variasi seperti cancel/canceled/batal/failed jadi satu kategori)
 - `cancel_reason` yang kosong diisi `'Tidak diketahui'`
 - `completed_time` yang kosong pada order completed diberi penanda `2100-01-01` sebagai flag, bukan tanggal asli
 
@@ -47,7 +47,7 @@ Boxplot dan histogram untuk sebaran promo_discount, bar chart outlier per kota d
 
 Python (pandas, numpy, matplotlib, seaborn), dijalankan di Jupyter Notebook.
 
-## Cara Menjalankan
+## Run
 
 ```bash
 git clone [url-repo]
@@ -73,7 +73,4 @@ jupyter notebook analysis.ipynb
 
 ## Catatan
 
-Nilai `2100-01-01` di kolom `completed_time` bukan tanggal sebenarnya, melainkan penanda bahwa data pada baris tersebut tidak valid. Perlu difilter dulu kalau nanti dipakai untuk menghitung durasi pengiriman. Sebelum melakukan imputasi otomatis pada kolom manapun, sebaiknya dicek dulu konteksnya satu per satu — jangan langsung isi atau hapus tanpa tahu penyebabnya, supaya tidak kehilangan informasi yang sebenarnya penting.
-
----
-[Nama] · Capstone Project Module 2
+Nilai `2100-01-01` di kolom `completed_time` bukan tanggal sebenarnya, melainkan penanda bahwa data pada baris tersebut tidak valid. Perlu difilter dulu kalau nanti dipakai untuk menghitung durasi pengiriman. Sebelum data diproses, dilakukan analisis bahwa untuk order dengan completed_time is null tetapi order_status Completed maka akan dibuat default dengan 2100-01-01
